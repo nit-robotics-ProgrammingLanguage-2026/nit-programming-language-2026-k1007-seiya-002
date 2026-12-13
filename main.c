@@ -8,20 +8,22 @@ typedef struct {
 int main(void)
 {
     int n;
-    Record arr[20];
+    Record arr[20], temp;
+
     if (scanf("%d", &n) != 1) return 0;
 
     for (int i = 0; i < n; i++)
     {
         scanf("%d %d", &arr[i].id, &arr[i].score);
     }
+
     for (int i = 0; i < n - 1; i++)
     {
         for (int j = i + 1; j < n; j++)
         {
             if (arr[i].score < arr[j].score ||
-               (arr[i].score == arr[j].score &&
-                arr[i].id > arr[j].id))
+                (arr[i].score == arr[j].score &&
+                 arr[i].id > arr[j].id))
             {
                 temp = arr[i];
                 arr[i] = arr[j];
@@ -37,5 +39,3 @@ int main(void)
 
     return 0;
 }
-   
-   
